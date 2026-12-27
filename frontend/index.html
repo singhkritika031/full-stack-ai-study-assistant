@@ -2,12 +2,543 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <meta name="theme-color" content="#09090b" />
+    <title>Shivansh Vasu | YouTube Channel</title>
+    <style>
+      :root {
+        --bg: #09090b;
+        --surface: #121214;
+        --surface-2: #1a1a1d;
+        --line: rgba(255, 255, 255, 0.09);
+        --text: #f7f7f8;
+        --muted: #a1a1aa;
+        --red: #ff3b30;
+        --lime: #d8ff73;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 82% 10%, rgba(216, 255, 115, 0.06), transparent 24rem),
+          var(--bg);
+      }
+
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; }
+
+      .shell {
+        width: min(1180px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      nav {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--red);
+        box-shadow: 0 8px 28px rgba(255, 59, 48, 0.22);
+      }
+
+      .brand-mark svg { width: 13px; fill: white; }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .nav-links a { transition: color 180ms ease; }
+      .nav-links a:hover { color: var(--text); }
+
+      .subscribe-nav {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 9px 15px;
+        color: var(--text) !important;
+      }
+
+      .hero {
+        min-height: 530px;
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-copy { position: relative; z-index: 2; padding: 52px 0 72px; }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 22px;
+        color: var(--lime);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--lime);
+        box-shadow: 0 0 18px var(--lime);
+      }
+
+      h1 {
+        max-width: 650px;
+        margin: 0;
+        font-size: clamp(58px, 8vw, 104px);
+        line-height: 0.86;
+        letter-spacing: -0.075em;
+        text-wrap: balance;
+      }
+
+      h1 span {
+        display: block;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.62);
+      }
+
+      .hero-copy p {
+        max-width: 530px;
+        margin: 30px 0 34px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.65;
+      }
+
+      .actions { display: flex; gap: 12px; }
+
+      .button {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 800;
+        transition: transform 180ms ease, background 180ms ease;
+      }
+
+      .button:hover { transform: translateY(-2px); }
+      .button.primary { background: var(--text); color: #111; }
+      .button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+      .button svg { width: 16px; height: 16px; }
+
+      .channel-art {
+        height: 100%;
+        min-height: 530px;
+        position: relative;
+      }
+
+      .orb {
+        width: min(390px, 36vw);
+        aspect-ratio: 1;
+        position: absolute;
+        right: 5%;
+        top: 50%;
+        transform: translateY(-50%);
+        border-radius: 50%;
+        background:
+          linear-gradient(145deg, rgba(255,255,255,0.12), transparent 40%),
+          linear-gradient(145deg, #ff4d40 0%, #a8182a 58%, #4d1017 100%);
+        box-shadow:
+          0 0 0 18px rgba(255,255,255,0.025),
+          0 45px 100px rgba(200, 29, 40, 0.26);
+      }
+
+      .orb::before {
+        content: "";
+        width: 64%;
+        height: 64%;
+        position: absolute;
+        left: 18%;
+        top: 18%;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 58% 38%, rgba(255,255,255,0.9) 0 3%, transparent 4%),
+          radial-gradient(circle at 50% 48%, #f0b59b 0 26%, #2b1820 27% 29%, transparent 30%);
+        filter: contrast(0.9);
+        opacity: 0.78;
+      }
+
+      .orb::after {
+        content: "SV";
+        width: 112px;
+        height: 112px;
+        position: absolute;
+        left: 50%;
+        bottom: -26px;
+        transform: translateX(-50%);
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--lime);
+        color: #15170e;
+        border: 9px solid var(--bg);
+        font-size: 38px;
+        font-weight: 950;
+        letter-spacing: -0.08em;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.32);
+      }
+
+      .floating-label {
+        position: absolute;
+        z-index: 3;
+        right: 0;
+        top: 22%;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(18,18,20,0.86);
+        backdrop-filter: blur(12px);
+        font-size: 12px;
+        font-weight: 700;
+        transform: rotate(4deg);
+      }
+
+      .floating-label i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--red);
+        box-shadow: 0 0 12px var(--red);
+      }
+
+      .featured { padding: 82px 0 96px; }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(32px, 5vw, 52px);
+        letter-spacing: -0.055em;
+      }
+
+      .filters { display: flex; gap: 8px; }
+
+      .filter {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 9px 14px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+      }
+
+      .filter.active { background: var(--text); color: #111; border-color: var(--text); }
+
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px 18px;
+      }
+
+      .video-card {
+        min-width: 0;
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .video-card.hidden { display: none; }
+
+      .thumbnail {
+        aspect-ratio: 16 / 10;
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: var(--thumb);
+        border: 1px solid rgba(255,255,255,0.06);
+      }
+
+      .thumbnail::before {
+        content: "";
+        width: 58%;
+        height: 58%;
+        position: absolute;
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 30px rgba(255,255,255,0.025),
+          0 0 0 60px rgba(255,255,255,0.018);
+      }
+
+      .thumb-title {
+        position: relative;
+        z-index: 2;
+        max-width: 72%;
+        text-align: center;
+        font-size: clamp(19px, 2.5vw, 34px);
+        line-height: 0.95;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+        text-shadow: 0 4px 24px rgba(0,0,0,0.28);
+      }
+
+      .duration {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        z-index: 3;
+        padding: 5px 7px;
+        border-radius: 6px;
+        background: rgba(8,8,10,0.88);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .play {
+        width: 48px;
+        height: 48px;
+        position: absolute;
+        z-index: 4;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.94);
+        opacity: 0;
+        transform: scale(0.82);
+        transition: 180ms ease;
+      }
+
+      .play svg { width: 16px; fill: #111; margin-left: 2px; }
+      .video-card:hover .play { opacity: 1; transform: scale(1); }
+
+      .video-meta { padding-top: 14px; }
+      .video-meta h3 {
+        margin: 0 0 7px;
+        font-size: 16px;
+        line-height: 1.35;
+        letter-spacing: -0.02em;
+      }
+      .video-meta p { margin: 0; color: var(--muted); font-size: 13px; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        min-height: 96px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr 0.68fr; }
+        .orb { width: 300px; right: -10%; }
+        .video-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      @media (max-width: 650px) {
+        .shell { width: min(100% - 28px, 1180px); }
+        nav { height: 68px; }
+        .nav-links a:not(.subscribe-nav) { display: none; }
+        .hero { min-height: 610px; grid-template-columns: 1fr; align-items: start; }
+        .hero-copy { padding-top: 52px; }
+        h1 { font-size: clamp(52px, 18vw, 78px); }
+        .hero-copy p { max-width: 88%; font-size: 16px; }
+        .channel-art { height: 230px; min-height: 230px; position: absolute; right: 0; bottom: 0; width: 58%; }
+        .orb { width: 240px; right: -18%; }
+        .orb::after { width: 82px; height: 82px; bottom: -12px; font-size: 30px; }
+        .floating-label { display: none; }
+        .featured { padding: 58px 0 70px; }
+        .section-head { align-items: start; flex-direction: column; gap: 18px; }
+        .filters { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+        .filter { flex: 0 0 auto; }
+        .video-grid { grid-template-columns: 1fr; gap: 30px; }
+        .thumb-title { font-size: 31px; }
+        footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; }
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <header class="shell">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Shivansh Vasu home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          Shivansh Vasu
+        </a>
+        <div class="nav-links">
+          <a href="#videos">Videos</a>
+          <a href="#about">About</a>
+          <a class="subscribe-nav" id="subscribeNav" href="https://www.youtube.com/results?search_query=Shivansh+Vasu" target="_blank" rel="noreferrer">Subscribe</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero shell" id="about">
+        <div class="hero-copy">
+          <div class="eyebrow">YouTube Channel</div>
+          <h1>Ideas that <span>move.</span></h1>
+          <p>Stories, perspectives and honest conversations — curated for people who are curious about the world and themselves.</p>
+          <div class="actions">
+            <a class="button secondary"
+   href="https://www.youtube.com/@shivanshvasu?sub_confirmation=1"
+   target="_blank">
+   Subscribe
+</a>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Watch channel
+            </a>
+            <button class="button secondary" id="subscribeBtn" type="button">Subscribe</button>
+          </div>
+        </div>
+        <div class="channel-art" aria-hidden="true">
+          <div class="floating-label"><i></i> New videos weekly</div>
+          <div class="orb"></div>
+        </div>
+      </section>
+
+      <section class="featured shell" id="videos">
+        <div class="section-head">
+          <h2>Latest videos</h2>
+          <div class="filters" aria-label="Filter videos">
+            <button class="filter active" type="button" data-filter="all">All</button>
+            <button class="filter" type="button" data-filter="stories">Stories</button>
+            <button class="filter" type="button" data-filter="culture">Culture</button>
+            <button class="filter" type="button" data-filter="vlogs">Vlogs</button>
+          </div>
+        </div>
+
+        <div class="video-grid">
+           <a class="video-card"
+   data-category="stories"
+   href="https://youtu.be/c8lY_qmXxpI"target="_blank"rel="noopener noreferrer">
+            <div class="thumbnail" style="--thumb: linear-gradient(135deg, #7c2d20 0%, #e55b40 55%, #ff9e62 100%)">
+              <span class="thumb-title">The next chapter</span>
+              <span class="duration">12:48</span>
+              <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-meta"><h3>Starting again when life changes direction</h3><p>Story • New release</p></div>
+          </a>
+
+          <a class="video-card" data-category="culture" href="https://youtu.be/c8lY_qmXxpI" target="_blank" rel="noopener noreferrer">
+            <div class="thumbnail" style="--thumb: linear-gradient(135deg, #12145d 0%, #5539a9 55%, #a278ff 100%)">
+              <span class="thumb-title">Culture / 01</span>
+              <span class="duration">08:24</span>
+              <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-meta"><h3>The small habits behind a creative life</h3><p>Culture • Popular</p></div>
+          </a>
+
+          <a class="video-card" data-category="vlogs" href="https://youtu.be/9SIjWX2NhPo?si=ya4y9wrEbvyq1HCL" target="_blank" rel="noopener noreferrer">
+            <div class="thumbnail" style="--thumb: linear-gradient(135deg, #0e6c67 0%, #38bfb2 55%, #b9f4df 100%)">
+              <span class="thumb-title">A day to remember</span>
+              <span class="duration">16:09</span>
+              <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-meta"><h3>One day, no plans, just exploring</h3><p>Vlog • 24K views</p></div>
+          </a>
+
+          <a class="video-card" data-category="stories" href="https://youtu.be/wyo9pcJpy3U?si=EFSXfBBZ8rCmiHU2" target="_blank" rel="noreferrer">
+            <div class="thumbnail" style="--thumb: linear-gradient(135deg, #6c3215 0%, #d47b30 55%, #f4c96d 100%)">
+              <span class="thumb-title">What matters</span>
+              <span class="duration">10:31</span>
+              <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-meta"><h3>A conversation with my younger self</h3><p>Story • 18K views</p></div>
+          </a>
+
+          <a class="video-card" data-category="culture" href="https://youtu.be/wZRsMV4Qz8c?si=d08ABptzLKCleHA1" target="_blank" rel="noreferrer">
+            <div class="thumbnail" style="--thumb: linear-gradient(135deg, #8d1553 0%, #db3972 55%, #ff9cb5 100%)">
+              <span class="thumb-title">Stay curious</span>
+              <span class="duration">07:45</span>
+              <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-meta"><h3>Why curiosity is still your superpower</h3><p>Culture • 32K views</p></div>
+          </a>
+
+          <a class="video-card" data-category="vlogs" href="https://youtu.be/9SIjWX2NhPo?si=ya4y9wrEbvyq1HCL" target="_blank" rel="noopener noreferrer">
+            <div class="thumbnail" style="--thumb: linear-gradient(135deg, #303030 0%, #777b83 55%, #d7dce3 100%)">
+              <span class="thumb-title">Behind the scenes</span>
+              <span class="duration">14:02</span>
+              <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-meta"><h3>How an idea becomes a video</h3><p>Vlog • 21K views</p></div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <span>© 2026 Shivansh Vasu</span>
+      <span>YouTube channel</span>
+    </footer>
+
+    <script>
+      const subscribeButton = document.querySelector("#subscribeBtn");
+      subscribeButton.addEventListener("click", () => {
+        subscribeButton.textContent = "Subscribed";
+        subscribeButton.style.background = "#d8ff73";
+        subscribeButton.style.color = "#15170e";
+      });
+
+      const filters = document.querySelectorAll(".filter");
+      const cards = document.querySelectorAll(".video-card");
+
+      filters.forEach((filter) => {
+        filter.addEventListener("click", () => {
+          filters.forEach((item) => item.classList.remove("active"));
+          filter.classList.add("active");
+          const category = filter.dataset.filter;
+
+          cards.forEach((card) => {
+            card.classList.toggle(
+              "hidden",
+              category !== "all" && card.dataset.category !== category
+            );
+          });
+        });
+      });
+    </script>
   </body>
 </html>

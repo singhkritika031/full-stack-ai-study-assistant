@@ -55,16 +55,41 @@ const uploadBtn = document.querySelector('#uploadBtn')
 const pdfFile = document.querySelector('#pdfFile')
 const uploadStatus = document.querySelector('#uploadStatus')
 
-uploadBtn.addEventListener('click', () => {
-  if (!pdfFile.files.length) {
+ uploadBtn.addEventListener('click', async () => {
+  const file = pdfFile.files[0]
+
+  if (!file) {
     uploadStatus.textContent = 'Please select a PDF first.'
     return
   }
 
-  uploadStatus.textContent =
-    `Selected: ${pdfFile.files[0].name}`
-})
+  const formData = new FormData()
+  formData.append('pdf', file)
 
+  uploadStatus.textContent = '⏳ Uploading PDF...'
+  uploadBtn.disabled = true
+
+  try {
+    const response = await fetch('http://localhost:5000/upload', {
+      method: 'POST',
+      body: formData
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Upload failed.')
+    }
+
+    uploadStatus.textContent =
+      `✅ ${data.fileName} uploaded successfully (${data.pages} pages).`
+
+  } catch (error) {
+    uploadStatus.textContent = `❌ ${error.message}`
+  } finally {
+    uploadBtn.disabled = false
+  }
+})
 const askBtn = document.querySelector('#askBtn')
 const question = document.querySelector('#question')
 const answer = document.querySelector('#answer')
