@@ -1,4 +1,4 @@
-:root {
+:root{
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
@@ -301,4 +301,86 @@ code {
     object-fit: cover;
     display: block;
     border-radius: inherit;
+}
+.thumbnail iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.thumbnail {
+    overflow: hidden;
+}
+
+.thumbnail iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.thumbnail {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+.thumbnail iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    display: block;
+    border: 0;
+}
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.video-card {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.thumbnail iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+}
+
+@media (max-width: 768px) {
+    .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.thumbnail {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.thumbnail iframe {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    pointer-events: auto;
 }
